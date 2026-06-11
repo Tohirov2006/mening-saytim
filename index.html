@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT-Hub & Onlayn Foydali Servislar</title>
+    <!-- Tailwind CSS - Chiroyli va zamonaviy dizayn uchun -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .active-tab { background-color: #2563eb; color: white; }
+    </style>
+</head>
+<body class="bg-gray-550 text-gray-850 font-sans">
+
+    <!-- Navigatsiya paneli -->
+    <nav class="bg-slate-900 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-wider text-blue-400">💻 IT-HUB.UZ</a>
+            <div class="flex space-x-4">
+                <button onclick="switchTab('converter')" id="btn-converter" class="active-tab px-4 py-2 rounded-lg text-sm font-semibold transition">Konverter</button>
+                <button onclick="switchTab('counter')" id="btn-counter" class="px-4 py-2 rounded-lg text-sm font-semibold transition">Matn Hisoblagich</button>
+                <button onclick="switchTab('cheat-sheet')" id="btn-cheat-sheet" class="px-4 py-2 rounded-lg text-sm font-semibold transition">IT Shpargalka</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Asosiy Kontent -->
+    <main class="container mx-auto mt-10 p-4 max-w-4xl">
+
+        <!-- 1-VOSITA: LOTIN-KIRILL KONVERTERI -->
+        <section id="converter-section" class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">🔄 Lotin-Kirill Onlayn Konverter</h2>
+            <p class="text-gray-500 mb-6 text-sm">Matnni tez va xatosiz o'giring. Reklama uchun eng qulay joy.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-750 mb-2">Asosiy matn:</label>
+                    <textarea id="inputText" class="w-full h-48 p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Bu yerga matnni kiriting yoki nusxalang..."></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-750 mb-2">Natija:</label>
+                    <textarea id="outputText" readonly class="w-full h-48 p-4 border border-gray-300 rounded-xl bg-gray-50 text-gray-700" placeholder="O'girilgan matn bu yerda chiqadi..."></textarea>
+                </div>
+            </div>
+            <div class="mt-4 flex space-x-3">
+                <button onclick="convertText('toCyrillic')" class="bg-blue-600 hover:bg-blue-750 text-white font-bold py-2.5 px-6 rounded-xl transition">Kirillchaga</button>
+                <button onclick="convertText('toLatin')" class="bg-emerald-600 hover:bg-emerald-750 text-white font-bold py-2.5 px-6 rounded-xl transition">Lotinchaga</button>
+                <button onclick="clearConverter()" class="bg-gray-205 hover:bg-gray-305 text-gray-700 font-bold py-2.5 px-4 rounded-xl transition">Tozalash</button>
+            </div>
+        </section>
+
+        <!-- 2-VOSITA: MATN HISOBLAGICH -->
+        <section id="counter-section" class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">📊 Onlayn Matn va So'z Hisoblagich</h2>
+            <p class="text-gray-500 mb-6 text-sm">Insho, maqola yoki postlardagi belgilar sonini aniqlang.</p>
+            
+            <textarea id="counterInput" oninput="countText()" class="w-full h-48 p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none mb-6" placeholder="Matnni kiriting..."></textarea>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="bg-blue-50 p-4 rounded-xl text-center">
+                    <span id="wordCount" class="block text-3xl font-extrabold text-blue-600">0</span>
+                    <span class="text-xs text-gray-500 font-medium">So'zlar soni</span>
+                </div>
+                <div class="bg-emerald-50 p-4 rounded-xl text-center">
+                    <span id="charCount" class="block text-3xl font-extrabold text-emerald-600">0</span>
+                    <span class="text-xs text-gray-500 font-medium">Belgilar (bo'shliq bilan)</span>
+                </div>
+                <div class="bg-amber-50 p-4 rounded-xl text-center">
+                    <span id="charCountNoSpace" class="block text-3xl font-extrabold text-amber-600">0</span>
+                    <span class="text-xs text-gray-500 font-medium">Belgilar (bo'shliqsiz)</span>
+                </div>
+                <div class="bg-purple-50 p-4 rounded-xl text-center">
+                    <span id="paragraphCount" class="block text-3xl font-extrabold text-purple-600">0</span>
+                    <span class="text-xs text-gray-500 font-medium">Paragraflar</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-VOSITA: IT SHPARGALKA -->
+        <section id="cheat-sheet-section" class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">📚 C++ Dasturlash Shpargalkasi</h2>
+            <p class="text-gray-500 mb-6 text-sm">Talabalar va boshlovchilar uchun eng kerakli asosiy kod sintaksislari.</p>
+            
+            <div class="space-y-6">
+                <div class="bg-slate-900 rounded-xl p-4 text-white overflow-x-auto">
+                    <h3 class="text-emerald-400 font-bold text-sm mb-2">// 1. Konsolga ma'lumot chiqarish va kiritish</h3>
+                    <pre><code class="text-gray-300">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int son;
+    cout << "Son kiriting: ";
+    cin >> son;
+    cout << "Siz kiritgan son: " << son << endl;
+    return 0;
+}</code></pre>
+                </div>
+
+                <div class="bg-slate-900 rounded-xl p-4 text-white overflow-x-auto">
+                    <h3 class="text-emerald-400 font-bold text-sm mb-2">// 2. Faylga ma'lumot yozish (ofstream)</h3>
+                    <pre><code class="text-gray-300">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main() {
+    ofstream file("malumot.txt", ios::app); // Ma'lumotni davomidan yozadi
+    if(file.is_open()) {
+        file << "Yangi foydalanuvchi qo'shildi\n";
+        file.close();
+    }
+    return 0;
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Google AdSense uchun joy (Simulyatsiya) -->
+        <div class="mt-8 p-4 bg-gray-100 rounded-xl border border-dashed border-gray-400 text-center text-gray-450 text-sm">
+            [ Bu yerga Google AdSense reklama kodi (Banner) joylashtiriladi ]
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-gray-400 text-center py-6 mt-16 text-sm border-t border-slate-800">
+        <p>&copy; 2026 IT-HUB.UZ | Barcha huquqlar himoyalangan. Sayt mualliflik huquqini buzmaydi.</p>
+    </footer>
+
+    <!-- JavaScript - Saytning ishlash logikasi -->
+    <script>
+        // Tablarni almashtirish mexanizmi
+        function switchTab(tabName) {
+            document.getElementById('converter-section').classList.add('hidden');
+            document.getElementById('counter-section').classList.add('hidden');
+            document.getElementById('cheat-sheet-section').classList.add('hidden');
+            
+            document.getElementById('btn-converter').classList.remove('active-tab');
+            document.getElementById('btn-counter').classList.remove('active-tab');
+            document.getElementById('btn-cheat-sheet').classList.remove('active-tab');
+
+            document.getElementById(tabName + '-section').classList.remove('hidden');
+            document.getElementById('btn-' + tabName).classList.add('active-tab');
+        }
+
+        // Matnni hisoblash funksiyasi
+        function countText() {
+            const text = document.getElementById('counterInput').value;
+            
+            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            const chars = text.length;
+            const charsNoSpace = text.replace(/\s/g, '').length;
+            const paragraphs = text.trim() === '' ? 0 : text.split(/\n+/).filter(p => p.trim() !== '').length;
+
+            document.getElementById('wordCount').innerText = words;
+            document.getElementById('charCount').innerText = chars;
+            document.getElementById('charCountNoSpace').innerText = charsNoSpace;
+            document.getElementById('paragraphCount').innerText = paragraphs;
+        }
+
+        // Soddalashtirilgan Lotin-Kirill lug'ati (Asosiylari)
+        const latToCyr = {
+            'a':'а','b':'б','d':'д','e':'е','f':'ф','g':'г','h':'ҳ','i':'и','j':'ж','k':'к','l':'л','m':'м','n':'н','o':'о','p':'п','q':'қ','r':'р','s':'с','t':'т','u':'у','v':'в','x':'х','y':'й','z':'з',
+            'A':'А','B':'Б','D':'Д','E':'Е','F':'Ф','G':'Г','H':'Ҳ','I':'И','J':'Ж','K':'К','L':'Л','M':'М','N':'Н','O':'О','P':'П','Q':'Қ','R':'Р','S':'С','T':'Т','U':'У','V':'В','X':'Х','Y':'Й','Z':'З',
+            "o'":"ў","O'":"Ў","g'":"ғ","G'":"Ғ","sh":"ш","Sh":"Ш","ch":"ч","Ch":"Ч"
+        };
+
+        function convertText(direction) {
+            let input = document.getElementById('inputText').value;
+            let output = '';
+
+            if(direction === 'toCyrillic') {
+                // Murakkab harflarni birinchi almashtiramiz (sh, ch, o', g')
+                let temp = input;
+                temp = temp.replace(/sh/g, 'ш').replace(/Sh/g, 'Ш').replace(/SH/g, 'Ш');
+                temp = temp.replace(/ch/g, 'ч').replace(/Ch/g, 'Ч').replace(/CH/g, 'Ч');
+                temp = temp.replace(/o'/g, 'ў').replace(/O'/g, 'Ў');
+                temp = temp.replace(/g'/g, 'ғ').replace(/G'/g, 'Ғ');
+                
+                for(let i=0; i<temp.length; i++) {
+                    let char = temp[i];
+                    output += latToCyr[char] ? latToCyr[char] : char;
+                }
+            } else {
+                // Teskari o'girish algoritmi (Sodda ko'rinishda)
+                let temp = input;
+                const cyrToLat = Object.fromEntries(Object.entries(latToCyr).map(([k, v]) => [v, k]));
+                for(let i=0; i<temp.length; i++) {
+                    let char = temp[i];
+                    output += cyrToLat[char] ? cyrToLat[char] : char;
+                }
+            }
+            document.getElementById('outputText').value = output;
+        }
+
+        function clearConverter() {
+            document.getElementById('inputText').value = '';
+            document.getElementById('outputText').value = '';
+        }
+    </script>
+</body>
+</html>
