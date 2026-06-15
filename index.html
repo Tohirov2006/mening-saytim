@@ -3,199 +3,987 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IT-Hub & Onlayn Foydali Servislar</title>
-    <!-- Tailwind CSS - Chiroyli va zamonaviy dizayn uchun -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>IT-HUB.UZ — Dasturchilar uchun vositalar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        .active-tab { background-color: #2563eb; color: white; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+        :root {
+            --bg:        #0F172A;
+            --surface:   #1E293B;
+            --border:    #334155;
+            --blue:      #3B82F6;
+            --blue-dim:  #1D4ED8;
+            --green:     #10B981;
+            --amber:     #F59E0B;
+            --red:       #EF4444;
+            --purple:    #8B5CF6;
+            --text:      #F1F5F9;
+            --muted:     #94A3B8;
+            --mono:      'JetBrains Mono', monospace;
+            --sans:      'Inter', sans-serif;
+        }
+ 
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            min-height: 100vh;
+        }
+ 
+        /* NAV */
+        nav {
+            background: rgba(15,23,42,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1.5rem;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .nav-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 60px;
+        }
+        .logo {
+            font-family: var(--mono);
+            font-size: 1.1rem; font-weight: 700;
+            color: var(--text); text-decoration: none;
+            display: flex; align-items: center; gap: .5rem;
+        }
+        .logo span { color: var(--blue); }
+        .logo-dot { color: var(--green); }
+ 
+        /* TABS */
+        .tabs {
+            display: flex; gap: .25rem;
+            overflow-x: auto; padding: .5rem 0;
+            scrollbar-width: none;
+        }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--muted);
+            font-family: var(--sans); font-size: .8rem; font-weight: 500;
+            padding: .45rem .9rem; border-radius: 6px;
+            cursor: pointer; white-space: nowrap;
+            transition: all .2s;
+            display: flex; align-items: center; gap: .4rem;
+        }
+        .tab-btn:hover { color: var(--text); border-color: var(--border); }
+        .tab-btn.active {
+            background: var(--blue); color: #fff;
+            border-color: var(--blue);
+        }
+ 
+        /* LAYOUT */
+        main {
+            max-width: 1100px; margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+ 
+        section { display: none; }
+        section.active { display: block; }
+ 
+        .section-header { margin-bottom: 1.5rem; }
+        .section-header h2 {
+            font-size: 1.4rem; font-weight: 700;
+        }
+        .section-header p {
+            color: var(--muted); font-size: .875rem; margin-top: .3rem;
+        }
+ 
+        /* CARD */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+ 
+        /* TEXTAREA / INPUT */
+        textarea, input[type="text"], input[type="number"], input[type="password"] {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: .85rem;
+            padding: .75rem 1rem;
+            resize: vertical;
+            transition: border-color .2s;
+            outline: none;
+        }
+        textarea:focus, input:focus { border-color: var(--blue); }
+        textarea { min-height: 140px; }
+ 
+        label {
+            display: block;
+            font-size: .8rem; font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase; letter-spacing: .06em;
+            margin-bottom: .5rem;
+        }
+ 
+        /* BUTTONS */
+        .btn {
+            display: inline-flex; align-items: center; gap: .4rem;
+            font-family: var(--sans); font-size: .85rem; font-weight: 600;
+            padding: .55rem 1.1rem; border-radius: 8px;
+            border: none; cursor: pointer; transition: all .2s;
+        }
+        .btn-blue  { background: var(--blue);   color: #fff; }
+        .btn-blue:hover  { background: var(--blue-dim); }
+        .btn-green { background: var(--green);  color: #fff; }
+        .btn-green:hover { opacity: .85; }
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+        .btn-ghost:hover { color: var(--text); border-color: var(--text); }
+        .btn-red { background: var(--red); color: #fff; }
+        .btn-red:hover { opacity: .85; }
+        .btn-amber { background: var(--amber); color: #000; }
+        .btn-amber:hover { opacity: .85; }
+        .btn-purple { background: var(--purple); color: #fff; }
+        .btn-purple:hover { opacity: .85; }
+ 
+        .btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+ 
+        /* GRID */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+        @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+ 
+        /* STAT CARDS */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: .75rem;
+            margin-top: 1.25rem;
+        }
+        @media (min-width: 640px) {
+            .stat-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        .stat-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .stat-num {
+            font-family: var(--mono);
+            font-size: 1.8rem; font-weight: 700;
+            display: block; margin-bottom: .2rem;
+        }
+        .stat-label { font-size: .75rem; color: var(--muted); }
+ 
+        /* CODE BLOCK */
+        .code-block {
+            background: #020B18;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            overflow-x: auto;
+            margin-bottom: 1rem;
+        }
+        .code-block .comment { color: #10B981; font-weight: 700; font-size: .8rem; margin-bottom: .5rem; }
+        .code-block pre {
+            font-family: var(--mono);
+            font-size: .82rem;
+            color: #CBD5E1;
+            line-height: 1.65;
+        }
+        .code-block pre .kw  { color: #7DD3FC; }
+        .code-block pre .str { color: #FCA5A5; }
+        .code-block pre .num { color: #FDE68A; }
+        .code-block pre .fn  { color: #A5B4FC; }
+ 
+        /* PASSWORD GENERATOR */
+        .pass-output {
+            font-family: var(--mono);
+            font-size: 1.1rem;
+            letter-spacing: .08em;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--green);
+            min-height: 54px;
+            word-break: break-all;
+        }
+        .checkbox-row {
+            display: flex; flex-wrap: wrap; gap: .75rem 1.5rem;
+            margin: 1rem 0;
+        }
+        .checkbox-row label {
+            display: flex; align-items: center; gap: .45rem;
+            font-size: .85rem; font-weight: 500;
+            color: var(--text); text-transform: none; letter-spacing: 0;
+            cursor: pointer;
+        }
+        input[type="checkbox"] {
+            width: 16px; height: 16px;
+            accent-color: var(--blue);
+            cursor: pointer;
+        }
+        input[type="range"] {
+            width: 100%; accent-color: var(--blue);
+            margin: .5rem 0;
+        }
+ 
+        /* COLOR TOOL */
+        .color-preview {
+            width: 100%; height: 80px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 1rem;
+            transition: background .2s;
+        }
+        .color-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: .75rem;
+            margin-top: .75rem;
+        }
+        .color-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: .75rem;
+            text-align: center;
+        }
+        .color-box .label { font-size: .7rem; color: var(--muted); margin-bottom: .25rem; }
+        .color-box .val {
+            font-family: var(--mono);
+            font-size: .85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .color-box .val:hover { color: var(--blue); }
+ 
+        /* TOAST */
+        .toast {
+            position: fixed; bottom: 1.5rem; right: 1.5rem;
+            background: var(--green); color: #fff;
+            font-size: .85rem; font-weight: 600;
+            padding: .65rem 1.25rem;
+            border-radius: 8px;
+            opacity: 0; transform: translateY(10px);
+            transition: all .3s;
+            pointer-events: none;
+            z-index: 999;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+ 
+        /* JSON */
+        .json-area { font-size: .82rem; min-height: 160px; }
+ 
+        /* HERO STRIP */
+        .hero-strip {
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 1rem;
+        }
+        .hero-strip h1 {
+            font-size: 1.5rem; font-weight: 800;
+            line-height: 1.3;
+        }
+        .hero-strip h1 span { color: var(--blue); }
+        .hero-strip p { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+        .tool-count {
+            font-family: var(--mono);
+            font-size: 3rem; font-weight: 700;
+            color: var(--green);
+            line-height: 1;
+        }
+        .tool-count small {
+            display: block; font-size: .75rem;
+            color: var(--muted); font-family: var(--sans);
+        }
+ 
+        /* HASH */
+        .hash-val {
+            font-family: var(--mono);
+            font-size: .78rem;
+            color: var(--amber);
+            word-break: break-all;
+        }
+ 
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--muted);
+            font-size: .8rem;
+            margin-top: 3rem;
+        }
+        footer a { color: var(--blue); text-decoration: none; }
+ 
+        /* UNIT CONVERTER */
+        .unit-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: .5rem; align-items: end; }
+        select {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: .85rem;
+            padding: .65rem .75rem;
+            outline: none;
+            width: 100%;
+        }
+        select:focus { border-color: var(--blue); }
+        .swap-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 8px;
+            padding: .65rem .75rem;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all .2s;
+        }
+        .swap-btn:hover { color: var(--blue); border-color: var(--blue); }
+ 
+        .pill {
+            display: inline-block;
+            font-size: .7rem; font-weight: 600;
+            padding: .15rem .55rem; border-radius: 20px;
+            text-transform: uppercase; letter-spacing: .05em;
+        }
+        .pill-new { background: #10B98122; color: var(--green); border: 1px solid var(--green); }
     </style>
 </head>
-<body class="bg-gray-550 text-gray-850 font-sans">
-
-    <!-- Navigatsiya paneli -->
-    <nav class="bg-slate-900 text-white p-4 shadow-md">
-        <div class="container mx-auto flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold tracking-wider text-blue-400">💻 IT-HUB.UZ</a>
-            <div class="flex space-x-4">
-                <button onclick="switchTab('converter')" id="btn-converter" class="active-tab px-4 py-2 rounded-lg text-sm font-semibold transition">Konverter</button>
-                <button onclick="switchTab('counter')" id="btn-counter" class="px-4 py-2 rounded-lg text-sm font-semibold transition">Matn Hisoblagich</button>
-                <button onclick="switchTab('cheat-sheet')" id="btn-cheat-sheet" class="px-4 py-2 rounded-lg text-sm font-semibold transition">IT Shpargalka</button>
+<body>
+ 
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="logo"><span>//</span> IT-HUB<span class="logo-dot">.</span>UZ</a>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('home')" id="btn-home">🏠 Bosh sahifa</button>
+            <button class="tab-btn" onclick="switchTab('converter')" id="btn-converter">🔄 Lotin↔Kirill</button>
+            <button class="tab-btn" onclick="switchTab('counter')" id="btn-counter">📊 Matn hisoblagich</button>
+            <button class="tab-btn" onclick="switchTab('password')" id="btn-password">🔐 Parol</button>
+            <button class="tab-btn" onclick="switchTab('base64')" id="btn-base64">📦 Base64</button>
+            <button class="tab-btn" onclick="switchTab('json')" id="btn-json">{ } JSON</button>
+            <button class="tab-btn" onclick="switchTab('color')" id="btn-color">🎨 Rang</button>
+            <button class="tab-btn" onclick="switchTab('units')" id="btn-units">📐 O'lchov</button>
+            <button class="tab-btn" onclick="switchTab('cheatsheet')" id="btn-cheatsheet">📚 Shpargalka</button>
+        </div>
+    </div>
+</nav>
+ 
+<main>
+ 
+<!-- HOME -->
+<section id="home-section" class="active">
+    <div class="hero-strip">
+        <div>
+            <h1>Dasturchilar uchun<br><span>eng qulay vositalar</span></h1>
+            <p>Reklama yo'q. Ro'yxatdan o'tish yo'q. Bepul va tez.</p>
+        </div>
+        <div style="text-align:center">
+            <div class="tool-count">8</div>
+            <small>ta vosita</small>
+        </div>
+    </div>
+ 
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+        <div class="card" style="cursor:pointer;transition:.2s" onclick="switchTab('converter')" onmouseover="this.style.borderColor='#3B82F6'" onmouseout="this.style.borderColor='#334155'">
+            <div style="font-size:2rem;margin-bottom:.75rem">🔄</div>
+            <h3 style="font-weight:700;margin-bottom:.3rem">Lotin ↔ Kirill</h3>
+            <p style="font-size:.82rem;color:var(--muted)">Matnni ikki yo'nalishda o'giring</p>
+        </div>
+        <div class="card" style="cursor:pointer;transition:.2s" onclick="switchTab('counter')" onmouseover="this.style.borderColor='#3B82F6'" onmouseout="this.style.borderColor='#334155'">
+            <div style="font-size:2rem;margin-bottom:.75rem">📊</div>
+            <h3 style="font-weight:700;margin-bottom:.3rem">Matn Hisoblagich</h3>
+            <p style="font-size:.82rem;color:var(--muted)">So'z, belgi, paragraf soni</p>
+        </div>
+        <div class="card" style="cursor:pointer;transition:.2s" onclick="switchTab('password')" onmouseover="this.style.borderColor='#10B981'" onmouseout="this.style.borderColor='#334155'">
+            <div style="font-size:2rem;margin-bottom:.75rem">🔐</div>
+            <h3 style="font-weight:700;margin-bottom:.3rem">Parol Generator</h3>
+            <p style="font-size:.82rem;color:var(--muted)">Xavfsiz parol yarating</p>
+            <span class="pill pill-new" style="margin-top:.5rem">Yangi</span>
+        </div>
+        <div class="card" style="cursor:pointer;transition:.2s" onclick="switchTab('base64')" onmouseover="this.style.borderColor='#F59E0B'" onmouseout="this.style.borderColor='#334155'">
+            <div style="font-size:2rem;margin-bottom:.75rem">📦</div>
+            <h3 style="font-weight:700;margin-bottom:.3rem">Base64 Kodlovchi</h3>
+            <p style="font-size:.82rem;color:var(--muted)">Matn yoki faylni kodlang</p>
+            <span class="pill pill-new" style="margin-top:.5rem">Yangi</span>
+        </div>
+        <div class="card" style="cursor:pointer;transition:.2s" onclick="switchTab('json')" onmouseover="this.style.borderColor='#8B5CF6'" onmouseout="this.style.borderColor='#334155'">
+            <div style="font-size:2rem;margin-bottom:.75rem">{ }</div>
+            <h3 style="font-weight:700;margin-bottom:.3rem">JSON Formatlash</h3>
+            <p style="font-size:.82rem;color:var(--muted)">JSON'ni chiroyli ko'rining</p>
+            <span class="pill pill-new" style="margin-top:.5rem">Yangi</span>
+        </div>
+        <div class="card" style="cursor:pointer;transition:.2s" onclick="switchTab('color')" onmouseover="this.style.borderColor='#EF4444'" onmouseout="this.style.borderColor='#334155'">
+            <div style="font-size:2rem;margin-bottom:.75rem">🎨</div>
+            <h3 style="font-weight:700;margin-bottom:.3rem">Rang Konverteri</h3>
+            <p style="font-size:.82rem;color:var(--muted)">HEX, RGB, HSL o'tkazish</p>
+            <span class="pill pill-new" style="margin-top:.5rem">Yangi</span>
+        </div>
+        <div class="card" style="cursor:pointer;transition:.2s" onclick="switchTab('units')" onmouseover="this.style.borderColor='#3B82F6'" onmouseout="this.style.borderColor='#334155'">
+            <div style="font-size:2rem;margin-bottom:.75rem">📐</div>
+            <h3 style="font-weight:700;margin-bottom:.3rem">O'lchov Konverteri</h3>
+            <p style="font-size:.82rem;color:var(--muted)">Uzunlik, og'irlik, harorat</p>
+            <span class="pill pill-new" style="margin-top:.5rem">Yangi</span>
+        </div>
+        <div class="card" style="cursor:pointer;transition:.2s" onclick="switchTab('cheatsheet')" onmouseover="this.style.borderColor='#3B82F6'" onmouseout="this.style.borderColor='#334155'">
+            <div style="font-size:2rem;margin-bottom:.75rem">📚</div>
+            <h3 style="font-weight:700;margin-bottom:.3rem">C++ Shpargalka</h3>
+            <p style="font-size:.82rem;color:var(--muted)">Tezkor sintaksis ma'lumotnomasi</p>
+        </div>
+    </div>
+</section>
+ 
+<!-- LOTIN-KIRILL KONVERTER -->
+<section id="converter-section">
+    <div class="section-header">
+        <h2>🔄 Lotin ↔ Kirill Konverter</h2>
+        <p>O'zbek matnini tez va xatosiz o'giring — ikkala yo'nalishda ham</p>
+    </div>
+    <div class="card">
+        <div class="grid-2">
+            <div>
+                <label>Asosiy matn</label>
+                <textarea id="inputText" placeholder="Bu yerga matnni kiriting..."></textarea>
+            </div>
+            <div>
+                <label>Natija</label>
+                <textarea id="outputText" readonly placeholder="O'girilgan matn..."></textarea>
             </div>
         </div>
-    </nav>
-
-    <!-- Asosiy Kontent -->
-    <main class="container mx-auto mt-10 p-4 max-w-4xl">
-
-        <!-- 1-VOSITA: LOTIN-KIRILL KONVERTERI -->
-        <section id="converter-section" class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
-            <h2 class="text-2xl font-bold text-gray-800 mb-2">🔄 Lotin-Kirill Onlayn Konverter</h2>
-            <p class="text-gray-500 mb-6 text-sm">Matnni tez va xatosiz o'giring. Reklama uchun eng qulay joy.</p>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <label class="block text-sm font-medium text-gray-750 mb-2">Asosiy matn:</label>
-                    <textarea id="inputText" class="w-full h-48 p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Bu yerga matnni kiriting yoki nusxalang..."></textarea>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-750 mb-2">Natija:</label>
-                    <textarea id="outputText" readonly class="w-full h-48 p-4 border border-gray-300 rounded-xl bg-gray-50 text-gray-700" placeholder="O'girilgan matn bu yerda chiqadi..."></textarea>
-                </div>
+        <div class="btn-row">
+            <button class="btn btn-blue" onclick="convertText('toCyrillic')">→ Kirillchaga</button>
+            <button class="btn btn-green" onclick="convertText('toLatin')">→ Lotinchaga</button>
+            <button class="btn btn-ghost" onclick="copyOutput('outputText')">📋 Nusxalash</button>
+            <button class="btn btn-ghost" onclick="clearConverter()">🗑 Tozalash</button>
+        </div>
+    </div>
+</section>
+ 
+<!-- MATN HISOBLAGICH -->
+<section id="counter-section">
+    <div class="section-header">
+        <h2>📊 Matn va So'z Hisoblagich</h2>
+        <p>Insho, maqola, SMS yoki postdagi belgilar sonini aniqlang</p>
+    </div>
+    <div class="card">
+        <label>Matn kiriting</label>
+        <textarea id="counterInput" oninput="countText()" style="min-height:180px" placeholder="Matnni shu yerga yozing..."></textarea>
+        <div class="stat-grid">
+            <div class="stat-card">
+                <span class="stat-num" id="wordCount" style="color:var(--blue)">0</span>
+                <span class="stat-label">So'zlar soni</span>
             </div>
-            <div class="mt-4 flex space-x-3">
-                <button onclick="convertText('toCyrillic')" class="bg-blue-600 hover:bg-blue-750 text-white font-bold py-2.5 px-6 rounded-xl transition">Kirillchaga</button>
-                <button onclick="convertText('toLatin')" class="bg-emerald-600 hover:bg-emerald-750 text-white font-bold py-2.5 px-6 rounded-xl transition">Lotinchaga</button>
-                <button onclick="clearConverter()" class="bg-gray-205 hover:bg-gray-305 text-gray-700 font-bold py-2.5 px-4 rounded-xl transition">Tozalash</button>
+            <div class="stat-card">
+                <span class="stat-num" id="charCount" style="color:var(--green)">0</span>
+                <span class="stat-label">Belgilar (bo'shliq bilan)</span>
             </div>
-        </section>
-
-        <!-- 2-VOSITA: MATN HISOBLAGICH -->
-        <section id="counter-section" class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 hidden">
-            <h2 class="text-2xl font-bold text-gray-800 mb-2">📊 Onlayn Matn va So'z Hisoblagich</h2>
-            <p class="text-gray-500 mb-6 text-sm">Insho, maqola yoki postlardagi belgilar sonini aniqlang.</p>
-            
-            <textarea id="counterInput" oninput="countText()" class="w-full h-48 p-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none mb-6" placeholder="Matnni kiriting..."></textarea>
-            
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div class="bg-blue-50 p-4 rounded-xl text-center">
-                    <span id="wordCount" class="block text-3xl font-extrabold text-blue-600">0</span>
-                    <span class="text-xs text-gray-500 font-medium">So'zlar soni</span>
-                </div>
-                <div class="bg-emerald-50 p-4 rounded-xl text-center">
-                    <span id="charCount" class="block text-3xl font-extrabold text-emerald-600">0</span>
-                    <span class="text-xs text-gray-500 font-medium">Belgilar (bo'shliq bilan)</span>
-                </div>
-                <div class="bg-amber-50 p-4 rounded-xl text-center">
-                    <span id="charCountNoSpace" class="block text-3xl font-extrabold text-amber-600">0</span>
-                    <span class="text-xs text-gray-500 font-medium">Belgilar (bo'shliqsiz)</span>
-                </div>
-                <div class="bg-purple-50 p-4 rounded-xl text-center">
-                    <span id="paragraphCount" class="block text-3xl font-extrabold text-purple-600">0</span>
-                    <span class="text-xs text-gray-500 font-medium">Paragraflar</span>
-                </div>
+            <div class="stat-card">
+                <span class="stat-num" id="charCountNoSpace" style="color:var(--amber)">0</span>
+                <span class="stat-label">Belgilar (bo'shliqsiz)</span>
             </div>
-        </section>
-
-        <!-- 3-VOSITA: IT SHPARGALKA -->
-        <section id="cheat-sheet-section" class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 hidden">
-            <h2 class="text-2xl font-bold text-gray-800 mb-2">📚 C++ Dasturlash Shpargalkasi</h2>
-            <p class="text-gray-500 mb-6 text-sm">Talabalar va boshlovchilar uchun eng kerakli asosiy kod sintaksislari.</p>
-            
-            <div class="space-y-6">
-                <div class="bg-slate-900 rounded-xl p-4 text-white overflow-x-auto">
-                    <h3 class="text-emerald-400 font-bold text-sm mb-2">// 1. Konsolga ma'lumot chiqarish va kiritish</h3>
-                    <pre><code class="text-gray-300">#include &lt;iostream&gt;
-using namespace std;
-
-int main() {
-    int son;
-    cout << "Son kiriting: ";
-    cin >> son;
-    cout << "Siz kiritgan son: " << son << endl;
-    return 0;
-}</code></pre>
-                </div>
-
-                <div class="bg-slate-900 rounded-xl p-4 text-white overflow-x-auto">
-                    <h3 class="text-emerald-400 font-bold text-sm mb-2">// 2. Faylga ma'lumot yozish (ofstream)</h3>
-                    <pre><code class="text-gray-300">#include &lt;iostream&gt;
-#include &lt;fstream&gt;
-using namespace std;
-
-int main() {
-    ofstream file("malumot.txt", ios::app); // Ma'lumotni davomidan yozadi
-    if(file.is_open()) {
-        file << "Yangi foydalanuvchi qo'shildi\n";
-        file.close();
+            <div class="stat-card">
+                <span class="stat-num" id="paragraphCount" style="color:var(--purple)">0</span>
+                <span class="stat-label">Paragraflar</span>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- PAROL GENERATOR -->
+<section id="password-section">
+    <div class="section-header">
+        <h2>🔐 Xavfsiz Parol Generator</h2>
+        <p>Kuchli va tasodifiy parollar yarating</p>
+    </div>
+    <div class="card">
+        <div class="pass-output" id="passOutput">Parol yaratish uchun tugmani bosing...</div>
+ 
+        <label style="margin-top:.5rem">Uzunlik: <span id="lengthVal" style="color:var(--blue)">16</span> ta belgi</label>
+        <input type="range" id="passLength" min="6" max="64" value="16" oninput="document.getElementById('lengthVal').textContent=this.value">
+ 
+        <div class="checkbox-row">
+            <label><input type="checkbox" id="useUpper" checked> A–Z katta harflar</label>
+            <label><input type="checkbox" id="useLower" checked> a–z kichik harflar</label>
+            <label><input type="checkbox" id="useNum" checked> 0–9 raqamlar</label>
+            <label><input type="checkbox" id="useSym" checked> !@#$% belgilar</label>
+        </div>
+ 
+        <div class="btn-row">
+            <button class="btn btn-green" onclick="generatePassword()">⚡ Yangi Parol</button>
+            <button class="btn btn-ghost" onclick="copyOutput('passOutput', true)">📋 Nusxalash</button>
+        </div>
+ 
+        <div id="strengthBar" style="margin-top:1rem;display:none">
+            <label>Parol kuchi</label>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;height:8px;margin-top:.4rem;overflow:hidden">
+                <div id="strengthFill" style="height:100%;border-radius:6px;transition:.3s;width:0%"></div>
+            </div>
+            <p id="strengthText" style="font-size:.8rem;color:var(--muted);margin-top:.3rem"></p>
+        </div>
+    </div>
+</section>
+ 
+<!-- BASE64 -->
+<section id="base64-section">
+    <div class="section-header">
+        <h2>📦 Base64 Kodlovchi / Dekodlovchi</h2>
+        <p>Matnni Base64 formatiga o'tkazing yoki aksincha</p>
+    </div>
+    <div class="card">
+        <label>Kirish matni</label>
+        <textarea id="b64Input" class="json-area" placeholder="Bu yerga matn kiriting..."></textarea>
+        <div class="btn-row">
+            <button class="btn btn-blue" onclick="encodeB64()">🔒 Kodlash (Encode)</button>
+            <button class="btn btn-amber" onclick="decodeB64()">🔓 Dekodlash (Decode)</button>
+            <button class="btn btn-ghost" onclick="clearFields('b64Input','b64Output')">🗑 Tozalash</button>
+        </div>
+    </div>
+    <div class="card">
+        <label>Natija</label>
+        <textarea id="b64Output" class="json-area" readonly placeholder="Natija shu yerda chiqadi..."></textarea>
+        <div class="btn-row">
+            <button class="btn btn-ghost" onclick="copyOutput('b64Output')">📋 Nusxalash</button>
+        </div>
+    </div>
+</section>
+ 
+<!-- JSON -->
+<section id="json-section">
+    <div class="section-header">
+        <h2>{ } JSON Formatlash va Tekshirish</h2>
+        <p>Xunuk JSON'ni chiroyli ko'rinishga keltiring</p>
+    </div>
+    <div class="card">
+        <label>JSON kiriting</label>
+        <textarea id="jsonInput" class="json-area" placeholder='{"name":"Ali","age":25,"city":"Toshkent"}'></textarea>
+        <div class="btn-row">
+            <button class="btn btn-purple" onclick="formatJson()">✨ Formatlash</button>
+            <button class="btn btn-ghost" onclick="minifyJson()">📦 Siqish (Minify)</button>
+            <button class="btn btn-ghost" onclick="clearFields('jsonInput','jsonOutput')">🗑 Tozalash</button>
+        </div>
+    </div>
+    <div class="card">
+        <label>Natija</label>
+        <textarea id="jsonOutput" class="json-area" readonly placeholder="Natija..."></textarea>
+        <div id="jsonStatus" style="margin-top:.5rem;font-size:.82rem"></div>
+        <div class="btn-row">
+            <button class="btn btn-ghost" onclick="copyOutput('jsonOutput')">📋 Nusxalash</button>
+        </div>
+    </div>
+</section>
+ 
+<!-- RANG KONVERTERI -->
+<section id="color-section">
+    <div class="section-header">
+        <h2>🎨 Rang Konverteri</h2>
+        <p>HEX, RGB va HSL o'rtasida rang qiymatlarini o'tkazing</p>
+    </div>
+    <div class="card">
+        <div style="display:flex;gap:1rem;align-items:center;margin-bottom:1rem">
+            <div>
+                <label>Rang tanlang</label>
+                <input type="color" id="colorPicker" value="#3B82F6" oninput="updateColor(this.value)"
+                    style="width:80px;height:44px;border-radius:8px;border:1px solid var(--border);background:none;cursor:pointer;padding:2px">
+            </div>
+            <div style="flex:1">
+                <label>HEX qiymat</label>
+                <input type="text" id="hexInput" value="#3B82F6" oninput="hexChanged(this.value)" placeholder="#RRGGBB" style="font-size:1rem">
+            </div>
+        </div>
+ 
+        <div class="color-preview" id="colorPreview" style="background:#3B82F6"></div>
+ 
+        <div class="color-row">
+            <div class="color-box">
+                <div class="label">HEX</div>
+                <div class="val" id="hexVal" onclick="copyText(this.textContent)" title="Nusxalash">#3B82F6</div>
+            </div>
+            <div class="color-box">
+                <div class="label">RGB</div>
+                <div class="val" id="rgbVal" onclick="copyText(this.textContent)" title="Nusxalash">rgb(59, 130, 246)</div>
+            </div>
+            <div class="color-box">
+                <div class="label">HSL</div>
+                <div class="val" id="hslVal" onclick="copyText(this.textContent)" title="Nusxalash">hsl(217, 91%, 60%)</div>
+            </div>
+        </div>
+        <p style="font-size:.75rem;color:var(--muted);margin-top:.75rem">💡 Qiymat ustiga bosib nusxalang</p>
+    </div>
+</section>
+ 
+<!-- O'LCHOV KONVERTERI -->
+<section id="units-section">
+    <div class="section-header">
+        <h2>📐 O'lchov Konverteri</h2>
+        <p>Uzunlik, og'irlik va harorat birliklarini o'tkazing</p>
+    </div>
+    <div class="card">
+        <label>Kategoriya</label>
+        <select id="unitCategory" onchange="updateUnits()" style="margin-bottom:1rem">
+            <option value="length">📏 Uzunlik</option>
+            <option value="weight">⚖️ Og'irlik</option>
+            <option value="temp">🌡️ Harorat</option>
+            <option value="data">💾 Ma'lumot hajmi</option>
+        </select>
+ 
+        <div class="unit-row">
+            <div>
+                <label>Qiymat</label>
+                <input type="number" id="unitInput" value="1" oninput="convertUnit()" placeholder="0">
+            </div>
+            <div style="display:flex;flex-direction:column;justify-content:flex-end">
+                <button class="swap-btn" onclick="swapUnits()" title="Almashtirish">⇄</button>
+            </div>
+            <div>
+                <label>Natija</label>
+                <input type="number" id="unitOutput" readonly placeholder="0">
+            </div>
+        </div>
+ 
+        <div class="grid-2" style="margin-top:1rem">
+            <div>
+                <label>Dan</label>
+                <select id="fromUnit" onchange="convertUnit()"></select>
+            </div>
+            <div>
+                <label>Ga</label>
+                <select id="toUnit" onchange="convertUnit()"></select>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- SHPARGALKA -->
+<section id="cheatsheet-section">
+    <div class="section-header">
+        <h2>📚 C++ Dasturlash Shpargalkasi</h2>
+        <p>Talabalar va boshlovchilar uchun tezkor ma'lumotnoma</p>
+    </div>
+ 
+    <div class="code-block">
+        <div class="comment">// 1. Konsolga chiqarish va kiritish</div>
+        <pre><span class="kw">#include</span> &lt;iostream&gt;
+<span class="kw">using namespace</span> std;
+ 
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="kw">int</span> son;
+    cout &lt;&lt; <span class="str">"Son kiriting: "</span>;
+    cin &gt;&gt; son;
+    cout &lt;&lt; <span class="str">"Natija: "</span> &lt;&lt; son * <span class="num">2</span> &lt;&lt; endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+    </div>
+ 
+    <div class="code-block">
+        <div class="comment">// 2. Tsikllar (for, while)</div>
+        <pre><span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+    cout &lt;&lt; <span class="str">"i = "</span> &lt;&lt; i &lt;&lt; endl;
+}
+ 
+<span class="kw">int</span> n = <span class="num">10</span>;
+<span class="kw">while</span> (n &gt; <span class="num">0</span>) { n--; }</pre>
+    </div>
+ 
+    <div class="code-block">
+        <div class="comment">// 3. Massivlar (Array)</div>
+        <pre><span class="kw">int</span> arr[<span class="num">5</span>] = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>};
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+    cout &lt;&lt; arr[i] &lt;&lt; <span class="str">" "</span>;
+}
+<span class="comment">// vector (dinamik)</span>
+vector&lt;<span class="kw">int</span>&gt; v = {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>};
+v.push_back(<span class="num">40</span>);</pre>
+    </div>
+ 
+    <div class="code-block">
+        <div class="comment">// 4. Funksiyalar</div>
+        <pre><span class="kw">int</span> <span class="fn">yig'indi</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+    <span class="kw">return</span> a + b;
+}
+ 
+<span class="kw">int</span> <span class="fn">main</span>() {
+    cout &lt;&lt; <span class="fn">yig'indi</span>(<span class="num">3</span>, <span class="num">7</span>); <span class="comment">// 10</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+    </div>
+ 
+    <div class="code-block">
+        <div class="comment">// 5. Faylga yozish va o'qish</div>
+        <pre><span class="kw">#include</span> &lt;fstream&gt;
+ofstream fout(<span class="str">"fayl.txt"</span>);
+fout &lt;&lt; <span class="str">"Salom, fayl!"</span>;
+fout.close();
+ 
+ifstream fin(<span class="str">"fayl.txt"</span>);
+string qator;
+getline(fin, qator);
+cout &lt;&lt; qator;</pre>
+    </div>
+ 
+    <div class="code-block">
+        <div class="comment">// 6. Struct (Tuzilma)</div>
+        <pre><span class="kw">struct</span> Talaba {
+    string ism;
+    <span class="kw">int</span> yosh;
+    <span class="kw">float</span> baho;
+};
+ 
+Talaba t1 = {<span class="str">"Ali"</span>, <span class="num">20</span>, <span class="num">4.5</span>};
+cout &lt;&lt; t1.ism &lt;&lt; <span class="str">", "</span> &lt;&lt; t1.baho;</pre>
+    </div>
+</section>
+ 
+</main>
+ 
+<div class="toast" id="toast">✓ Nusxalandi!</div>
+ 
+<footer>
+    <p>© 2026 IT-HUB.UZ &nbsp;·&nbsp; <a href="#">Murojaat</a> &nbsp;·&nbsp; Barcha vositalar bepul</p>
+</footer>
+ 
+<script>
+// ── TAB SWITCHING ──────────────────────────────────────────
+const tabs = ['home','converter','counter','password','base64','json','color','units','cheatsheet'];
+function switchTab(name) {
+    tabs.forEach(t => {
+        document.getElementById(t + '-section').classList.remove('active');
+        document.getElementById('btn-' + t).classList.remove('active');
+    });
+    document.getElementById(name + '-section').classList.add('active');
+    document.getElementById('btn-' + name).classList.add('active');
+}
+ 
+// ── TOAST ──────────────────────────────────────────────────
+function showToast(msg = '✓ Nusxalandi!') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+}
+function copyText(txt) {
+    navigator.clipboard.writeText(txt).then(() => showToast());
+}
+function copyOutput(id, isDiv = false) {
+    const el = document.getElementById(id);
+    const txt = isDiv ? el.textContent : el.value;
+    navigator.clipboard.writeText(txt).then(() => showToast());
+}
+function clearFields(...ids) {
+    ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.tagName === 'TEXTAREA' ? el.value = '' : el.textContent = ''; }
+    });
+}
+ 
+// ── LOTIN-KIRILL ───────────────────────────────────────────
+function convertText(dir) {
+    let input = document.getElementById('inputText').value;
+    let output = '';
+    if (dir === 'toCyrillic') {
+        let t = input
+            .replace(/sh/g,'ш').replace(/Sh/g,'Ш').replace(/SH/g,'Ш')
+            .replace(/ch/g,'ч').replace(/Ch/g,'Ч').replace(/CH/g,'Ч')
+            .replace(/o'/g,'ў').replace(/O'/g,'Ў')
+            .replace(/g'/g,'ғ').replace(/G'/g,'Ғ')
+            .replace(/ng/g,'нг');
+        const map = {a:'а',b:'б',d:'д',e:'е',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з',A:'А',B:'Б',D:'Д',E:'Е',F:'Ф',G:'Г',H:'Ҳ',I:'И',J:'Ж',K:'К',L:'Л',M:'М',N:'Н',O:'О',P:'П',Q:'Қ',R:'Р',S:'С',T:'Т',U:'У',V:'В',X:'Х',Y:'Й',Z:'З'};
+        for (let c of t) output += map[c] || c;
+    } else {
+        const cyr = {а:'a',б:'b',д:'d',е:'e',ф:'f',г:'g',ҳ:'h',и:'i',ж:'j',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',қ:'q',р:'r',с:'s',т:'t',у:'u',в:'v',х:'x',й:'y',з:'z',ш:'sh',ч:'ch',ў:"o'",ғ:"g'",А:'A',Б:'B',Д:'D',Е:'E',Ф:'F',Г:'G',Ҳ:'H',И:'I',Ж:'J',К:'K',Л:'L',М:'M',Н:'N',О:'O',П:'P',Қ:'Q',Р:'R',С:'S',Т:'T',У:'U',В:'V',Х:'X',Й:'Y',З:'Z',Ш:'Sh',Ч:'Ch',Ў:"O'",Ғ:"G'"};
+        for (let c of input) output += cyr[c] || c;
     }
-    return 0;
-}</code></pre>
-                </div>
-            </div>
-        </section>
-
-        <!-- Google AdSense uchun joy (Simulyatsiya) -->
-        <div class="mt-8 p-4 bg-gray-100 rounded-xl border border-dashed border-gray-400 text-center text-gray-450 text-sm">
-            [ Bu yerga Google AdSense reklama kodi (Banner) joylashtiriladi ]
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-gray-400 text-center py-6 mt-16 text-sm border-t border-slate-800">
-        <p>&copy; 2026 IT-HUB.UZ | Barcha huquqlar himoyalangan. Sayt mualliflik huquqini buzmaydi.</p>
-    </footer>
-
-    <!-- JavaScript - Saytning ishlash logikasi -->
-    <script>
-        // Tablarni almashtirish mexanizmi
-        function switchTab(tabName) {
-            document.getElementById('converter-section').classList.add('hidden');
-            document.getElementById('counter-section').classList.add('hidden');
-            document.getElementById('cheat-sheet-section').classList.add('hidden');
-            
-            document.getElementById('btn-converter').classList.remove('active-tab');
-            document.getElementById('btn-counter').classList.remove('active-tab');
-            document.getElementById('btn-cheat-sheet').classList.remove('active-tab');
-
-            document.getElementById(tabName + '-section').classList.remove('hidden');
-            document.getElementById('btn-' + tabName).classList.add('active-tab');
-        }
-
-        // Matnni hisoblash funksiyasi
-        function countText() {
-            const text = document.getElementById('counterInput').value;
-            
-            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
-            const chars = text.length;
-            const charsNoSpace = text.replace(/\s/g, '').length;
-            const paragraphs = text.trim() === '' ? 0 : text.split(/\n+/).filter(p => p.trim() !== '').length;
-
-            document.getElementById('wordCount').innerText = words;
-            document.getElementById('charCount').innerText = chars;
-            document.getElementById('charCountNoSpace').innerText = charsNoSpace;
-            document.getElementById('paragraphCount').innerText = paragraphs;
-        }
-
-        // Soddalashtirilgan Lotin-Kirill lug'ati (Asosiylari)
-        const latToCyr = {
-            'a':'а','b':'б','d':'д','e':'е','f':'ф','g':'г','h':'ҳ','i':'и','j':'ж','k':'к','l':'л','m':'м','n':'н','o':'о','p':'п','q':'қ','r':'р','s':'с','t':'т','u':'у','v':'в','x':'х','y':'й','z':'з',
-            'A':'А','B':'Б','D':'Д','E':'Е','F':'Ф','G':'Г','H':'Ҳ','I':'И','J':'Ж','K':'К','L':'Л','M':'М','N':'Н','O':'О','P':'П','Q':'Қ','R':'Р','S':'С','T':'Т','U':'У','V':'В','X':'Х','Y':'Й','Z':'З',
-            "o'":"ў","O'":"Ў","g'":"ғ","G'":"Ғ","sh":"ш","Sh":"Ш","ch":"ч","Ch":"Ч"
-        };
-
-        function convertText(direction) {
-            let input = document.getElementById('inputText').value;
-            let output = '';
-
-            if(direction === 'toCyrillic') {
-                // Murakkab harflarni birinchi almashtiramiz (sh, ch, o', g')
-                let temp = input;
-                temp = temp.replace(/sh/g, 'ш').replace(/Sh/g, 'Ш').replace(/SH/g, 'Ш');
-                temp = temp.replace(/ch/g, 'ч').replace(/Ch/g, 'Ч').replace(/CH/g, 'Ч');
-                temp = temp.replace(/o'/g, 'ў').replace(/O'/g, 'Ў');
-                temp = temp.replace(/g'/g, 'ғ').replace(/G'/g, 'Ғ');
-                
-                for(let i=0; i<temp.length; i++) {
-                    let char = temp[i];
-                    output += latToCyr[char] ? latToCyr[char] : char;
-                }
-            } else {
-                // Teskari o'girish algoritmi (Sodda ko'rinishda)
-                let temp = input;
-                const cyrToLat = Object.fromEntries(Object.entries(latToCyr).map(([k, v]) => [v, k]));
-                for(let i=0; i<temp.length; i++) {
-                    let char = temp[i];
-                    output += cyrToLat[char] ? cyrToLat[char] : char;
-                }
-            }
-            document.getElementById('outputText').value = output;
-        }
-
-        function clearConverter() {
-            document.getElementById('inputText').value = '';
-            document.getElementById('outputText').value = '';
-        }
-    </script>
+    document.getElementById('outputText').value = output;
+}
+function clearConverter() {
+    document.getElementById('inputText').value = '';
+    document.getElementById('outputText').value = '';
+}
+ 
+// ── MATN HISOBLAGICH ───────────────────────────────────────
+function countText() {
+    const text = document.getElementById('counterInput').value;
+    document.getElementById('wordCount').textContent = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+    document.getElementById('charCount').textContent = text.length;
+    document.getElementById('charCountNoSpace').textContent = text.replace(/\s/g,'').length;
+    document.getElementById('paragraphCount').textContent = text.trim() === '' ? 0 : text.split(/\n+/).filter(p => p.trim() !== '').length;
+}
+ 
+// ── PAROL GENERATOR ────────────────────────────────────────
+function generatePassword() {
+    const len = parseInt(document.getElementById('passLength').value);
+    const upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const lower = 'abcdefghijklmnopqrstuvwxyz';
+    const nums  = '0123456789';
+    const syms  = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+    let chars = '';
+    if (document.getElementById('useUpper').checked) chars += upper;
+    if (document.getElementById('useLower').checked) chars += lower;
+    if (document.getElementById('useNum').checked)   chars += nums;
+    if (document.getElementById('useSym').checked)   chars += syms;
+    if (!chars) { showToast('Kamida 1 ta tur tanlang!'); return; }
+    let pwd = '';
+    for (let i = 0; i < len; i++) pwd += chars[Math.floor(Math.random() * chars.length)];
+    document.getElementById('passOutput').textContent = pwd;
+    // strength
+    document.getElementById('strengthBar').style.display = 'block';
+    let score = 0;
+    if (len >= 12) score++; if (len >= 20) score++;
+    if (/[A-Z]/.test(pwd)) score++;
+    if (/[a-z]/.test(pwd)) score++;
+    if (/[0-9]/.test(pwd)) score++;
+    if (/[^A-Za-z0-9]/.test(pwd)) score++;
+    const pct = Math.round(score / 6 * 100);
+    const fill = document.getElementById('strengthFill');
+    const labels = ['Juda zaif','Zaif','O'rtacha','Yaxshi','Kuchli','Juda kuchli'];
+    const colors = ['#EF4444','#F59E0B','#F59E0B','#10B981','#10B981','#10B981'];
+    fill.style.width = pct + '%';
+    fill.style.background = colors[Math.min(score - 1, 5)] || '#EF4444';
+    document.getElementById('strengthText').textContent = labels[Math.min(score - 1, 5)] || 'Juda zaif';
+}
+ 
+// ── BASE64 ─────────────────────────────────────────────────
+function encodeB64() {
+    try {
+        const r = btoa(unescape(encodeURIComponent(document.getElementById('b64Input').value)));
+        document.getElementById('b64Output').value = r;
+    } catch(e) { showToast('Xato: ' + e.message); }
+}
+function decodeB64() {
+    try {
+        const r = decodeURIComponent(escape(atob(document.getElementById('b64Input').value)));
+        document.getElementById('b64Output').value = r;
+    } catch(e) { showToast('Noto'g'ri Base64 formati!'); }
+}
+ 
+// ── JSON ───────────────────────────────────────────────────
+function formatJson() {
+    const st = document.getElementById('jsonStatus');
+    try {
+        const parsed = JSON.parse(document.getElementById('jsonInput').value);
+        document.getElementById('jsonOutput').value = JSON.stringify(parsed, null, 2);
+        st.textContent = '✓ JSON to'g'ri formatlandi'; st.style.color = 'var(--green)';
+    } catch(e) {
+        st.textContent = '✗ Xato: ' + e.message; st.style.color = 'var(--red)';
+        document.getElementById('jsonOutput').value = '';
+    }
+}
+function minifyJson() {
+    const st = document.getElementById('jsonStatus');
+    try {
+        const parsed = JSON.parse(document.getElementById('jsonInput').value);
+        document.getElementById('jsonOutput').value = JSON.stringify(parsed);
+        st.textContent = '✓ Siqildi'; st.style.color = 'var(--green)';
+    } catch(e) {
+        st.textContent = '✗ Xato: ' + e.message; st.style.color = 'var(--red)';
+    }
+}
+ 
+// ── RANG KONVERTERI ────────────────────────────────────────
+function hexToRgb(hex) {
+    let h = hex.replace('#','');
+    if (h.length === 3) h = h.split('').map(c=>c+c).join('');
+    const n = parseInt(h, 16);
+    return { r: (n>>16)&255, g: (n>>8)&255, b: n&255 };
+}
+function rgbToHsl(r,g,b) {
+    r/=255; g/=255; b/=255;
+    const max=Math.max(r,g,b), min=Math.min(r,g,b);
+    let h,s,l=(max+min)/2;
+    if(max===min){h=s=0;}else{
+        const d=max-min; s=l>.5?d/(2-max-min):d/(max+min);
+        switch(max){case r:h=((g-b)/d+(g<b?6:0))/6;break;case g:h=((b-r)/d+2)/6;break;default:h=((r-g)/d+4)/6;}
+    }
+    return {h:Math.round(h*360),s:Math.round(s*100),l:Math.round(l*100)};
+}
+function updateColor(hex) {
+    if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
+    document.getElementById('colorPreview').style.background = hex;
+    document.getElementById('colorPicker').value = hex;
+    document.getElementById('hexInput').value = hex;
+    document.getElementById('hexVal').textContent = hex.toUpperCase();
+    const {r,g,b} = hexToRgb(hex);
+    document.getElementById('rgbVal').textContent = `rgb(${r}, ${g}, ${b})`;
+    const {h,s,l} = rgbToHsl(r,g,b);
+    document.getElementById('hslVal').textContent = `hsl(${h}, ${s}%, ${l}%)`;
+}
+function hexChanged(val) {
+    if (val.length === 7 && /^#[0-9A-Fa-f]{6}$/.test(val)) updateColor(val);
+}
+updateColor('#3B82F6');
+ 
+// ── O'LCHOV KONVERTERI ─────────────────────────────────────
+const unitDefs = {
+    length: {
+        units: ['mm','cm','m','km','inch','foot','yard','mile'],
+        toBase: {mm:0.001,cm:0.01,m:1,km:1000,inch:0.0254,foot:0.3048,yard:0.9144,mile:1609.344}
+    },
+    weight: {
+        units: ['mg','g','kg','tonne','oz','lb'],
+        toBase: {mg:0.000001,g:0.001,kg:1,tonne:1000,oz:0.028349,lb:0.453592}
+    },
+    temp: {
+        units: ['Celsius','Fahrenheit','Kelvin'],
+        toBase: null
+    },
+    data: {
+        units: ['Bit','Byte','KB','MB','GB','TB'],
+        toBase: {Bit:0.125,Byte:1,KB:1024,MB:1048576,GB:1073741824,TB:1099511627776}
+    }
+};
+function updateUnits() {
+    const cat = document.getElementById('unitCategory').value;
+    const def = unitDefs[cat];
+    const from = document.getElementById('fromUnit');
+    const to = document.getElementById('toUnit');
+    from.innerHTML = ''; to.innerHTML = '';
+    def.units.forEach((u,i) => {
+        from.innerHTML += `<option value="${u}">${u}</option>`;
+        to.innerHTML += `<option value="${u}" ${i===1?'selected':''}>${u}</option>`;
+    });
+    convertUnit();
+}
+function convertUnit() {
+    const cat = document.getElementById('unitCategory').value;
+    const val = parseFloat(document.getElementById('unitInput').value) || 0;
+    const from = document.getElementById('fromUnit').value;
+    const to = document.getElementById('toUnit').value;
+    let result;
+    if (cat === 'temp') {
+        let c;
+        if (from==='Celsius') c=val;
+        else if(from==='Fahrenheit') c=(val-32)*5/9;
+        else c=val-273.15;
+        if (to==='Celsius') result=c;
+        else if(to==='Fahrenheit') result=c*9/5+32;
+        else result=c+273.15;
+    } else {
+        const def = unitDefs[cat].toBase;
+        result = val * def[from] / def[to];
+    }
+    document.getElementById('unitOutput').value = parseFloat(result.toPrecision(8));
+}
+function swapUnits() {
+    const f = document.getElementById('fromUnit');
+    const t = document.getElementById('toUnit');
+    const tmp = f.value; f.value = t.value; t.value = tmp;
+    convertUnit();
+}
+updateUnits();
+</script>
 </body>
 </html>
